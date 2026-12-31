@@ -24,7 +24,7 @@ SQLite log with a Streamlit dashboard for counts and for correcting the model.
 | Capture (Pi camera / USB / video file) + motion gate | written, tested on video; not yet run on the Pi |
 | Detection + tracking (YOLOv8n + ByteTrack) | working on simulated footage; thresholds not yet tuned on real feeder video |
 | Visit logging (crops + JSONL on the Pi, SQLite on the laptop) | working, unit tested |
-| Species classifier (ViT-Small, 30 NC classes) | code + data ready; first full training run not finished |
+| Species classifier (ViT-Small, 30 NC classes) | **trained**: 92.1% top-1 on 710 held-out iNaturalist photos (see [Results](#results)); not yet tested on feeder footage |
 | Dashboard + review queue | working on simulated data |
 | Retraining from corrections | written; waiting on real feeder data |
 | Real feeder footage | **not yet**: next step |
@@ -58,6 +58,11 @@ for detection.
 .venv/bin/python training/make_crops.py                     # crop each photo to the bird with YOLO
 .venv/bin/python training/train_vit.py --epochs 10          # fine-tune ViT, writes models/species_vit.pt
 ```
+
+If Hugging Face is blocked on your network, download Google's original
+release of the same weights
+([`S_16-i21k-300ep-...-res_224.npz`](https://storage.googleapis.com/vit_models/augreg/S_16-i21k-300ep-lr_0.001-aug_light1-wd_0.03-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.03-res_224.npz))
+and pass `--pretrained-file path/to/that.npz`.
 
 The species list is [training/species_nc.txt](training/species_nc.txt). Edit
 it to match your feeder; eBird's bar chart for your county shows what's around.
@@ -150,7 +155,43 @@ Then:
 
 ## Results
 
-_To be filled in after the first training run._
+### Species classifier, first training run (Dec 31, 2026)
+
+The first full run of `training/train_vit.py`, with the default settings, on
+CPU only (4 cores, about 3 minutes per epoch, 31 minutes in all). Its full
+output is in [models/species_vit_metrics.json](models/species_vit_metrics.json).
+
+| | |
+|---|---|
+| Training photos | 6,000 iNaturalist photos (200 per class), cropped by YOLO to 4,586 usable crops |
+| Split (by filename hash) | 3,220 train / 656 validation / 710 test |
+| Model | ViT-Small/16, ImageNet-21k pretrained, fine-tuned 10 epochs |
+| Best validation accuracy | 90.7% (epoch 6, the checkpoint kept) |
+| **Test accuracy** | **92.1%** (654 of 710) |
+
+Eight classes got every test photo right: American Goldfinch, Blue Jay,
+Carolina Chickadee, Carolina Wren, Eastern Towhee, Red-bellied Woodpecker,
+White-breasted Nuthatch, and the Eastern Gray Squirrel. The mistakes are the
+pairs a birder would expect:
+
+| True species | Predicted as | Test photos |
+|---|---|---|
+| Downy Woodpecker | Hairy Woodpecker | 8 |
+| Red-winged Blackbird | Common Grackle | 3 |
+| Common Grackle | Red-winged Blackbird | 3 |
+| Purple Finch | House Finch | 3 |
+
+Downy Woodpecker is the weakest class (64% of 25 test photos). Downy and
+Hairy look almost the same; the clearest difference is bill length relative
+to the head, which is hard to see in a small crop.
+
+What this number does and doesn't mean: the test photos are iNaturalist
+photos, mostly sharp and well lit, from the same source as the training
+photos. Feeder frames through a window will be blurrier and more often
+backlit, so expect lower accuracy on real visits. Measuring that, from
+reviewed feeder crops in the dashboard, is the next step. Each class has only
+17 to 34 test photos, so per-species figures can move several points between
+runs.
 
 ## Project layout
 

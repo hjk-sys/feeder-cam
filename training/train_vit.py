@@ -96,6 +96,9 @@ def main():
     ap.add_argument("--val-pct", type=int, default=15)
     ap.add_argument("--test-pct", type=int, default=15)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--pretrained-file", type=Path, default=None,
+                    help="load starting weights from a local .npz (Google's original ViT release) "
+                         "instead of downloading them from Hugging Face")
     args = ap.parse_args()
 
     import timm
@@ -106,7 +109,11 @@ def main():
     print(f"{len(classes)} classes | train {len(splits['train'])} | val {len(splits['val'])} "
           f"| test {len(splits['test'])} | device {device}")
 
-    model = timm.create_model(args.arch, pretrained=True, num_classes=len(classes))
+    model = timm.create_model(args.arch, pretrained=args.pretrained_file is None, num_classes=len(classes))
+    if args.pretrained_file is not None:
+        # Same weights, different host: timm reads Google's .npz directly and
+        # skips the 1000-class ImageNet head, which doesn't fit our classes.
+        model.load_pretrained(str(args.pretrained_file))
     data_cfg = timm.data.resolve_data_config(model=model)
     img_size, mean, std = data_cfg["input_size"][-1], list(data_cfg["mean"]), list(data_cfg["std"])
 
