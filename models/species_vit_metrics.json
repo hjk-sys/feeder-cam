@@ -1,0 +1,424 @@
+{
+  "version": "vit-20261231-1956",
+  "arch": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+  "classes": [
+    "American Goldfinch",
+    "Blue Jay",
+    "Brown-headed Cowbird",
+    "Brown-headed Nuthatch",
+    "Carolina Chickadee",
+    "Carolina Wren",
+    "Chipping Sparrow",
+    "Common Grackle",
+    "Dark-eyed Junco",
+    "Downy Woodpecker",
+    "Eastern Bluebird",
+    "Eastern Gray Squirrel",
+    "Eastern Towhee",
+    "European Starling",
+    "Hairy Woodpecker",
+    "House Finch",
+    "House Sparrow",
+    "Mourning Dove",
+    "Northern Cardinal",
+    "Northern Mockingbird",
+    "Pine Siskin",
+    "Pine Warbler",
+    "Purple Finch",
+    "Red-bellied Woodpecker",
+    "Red-winged Blackbird",
+    "Song Sparrow",
+    "Tufted Titmouse",
+    "White-breasted Nuthatch",
+    "White-throated Sparrow",
+    "Yellow-rumped Warbler"
+  ],
+  "sizes": {
+    "val": 656,
+    "train": 3220,
+    "test": 710
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.3185,
+      "train_acc": 0.4916,
+      "val_acc": 0.8369
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.9431,
+      "train_acc": 0.9172,
+      "val_acc": 0.8674
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.7941,
+      "train_acc": 0.9709,
+      "val_acc": 0.8887
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7356,
+      "train_acc": 0.9869,
+      "val_acc": 0.8948
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.712,
+      "train_acc": 0.9944,
+      "val_acc": 0.9009
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.695,
+      "train_acc": 0.9975,
+      "val_acc": 0.907
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6865,
+      "train_acc": 0.9984,
+      "val_acc": 0.9024
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6811,
+      "train_acc": 0.9984,
+      "val_acc": 0.9055
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.6784,
+      "train_acc": 0.9988,
+      "val_acc": 0.9009
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.6778,
+      "train_acc": 0.9988,
+      "val_acc": 0.9009
+    }
+  ],
+  "best_val_acc": 0.907,
+  "test_acc": 0.9211,
+  "per_class": {
+    "American Goldfinch": {
+      "n": 21,
+      "acc": 1.0
+    },
+    "Blue Jay": {
+      "n": 17,
+      "acc": 1.0
+    },
+    "Brown-headed Cowbird": {
+      "n": 22,
+      "acc": 0.955
+    },
+    "Brown-headed Nuthatch": {
+      "n": 17,
+      "acc": 0.941
+    },
+    "Carolina Chickadee": {
+      "n": 24,
+      "acc": 1.0
+    },
+    "Carolina Wren": {
+      "n": 23,
+      "acc": 1.0
+    },
+    "Chipping Sparrow": {
+      "n": 28,
+      "acc": 0.964
+    },
+    "Common Grackle": {
+      "n": 22,
+      "acc": 0.773
+    },
+    "Dark-eyed Junco": {
+      "n": 21,
+      "acc": 0.952
+    },
+    "Downy Woodpecker": {
+      "n": 25,
+      "acc": 0.64
+    },
+    "Eastern Bluebird": {
+      "n": 25,
+      "acc": 0.96
+    },
+    "Eastern Gray Squirrel": {
+      "n": 27,
+      "acc": 1.0
+    },
+    "Eastern Towhee": {
+      "n": 23,
+      "acc": 1.0
+    },
+    "European Starling": {
+      "n": 17,
+      "acc": 0.882
+    },
+    "Hairy Woodpecker": {
+      "n": 17,
+      "acc": 0.824
+    },
+    "House Finch": {
+      "n": 32,
+      "acc": 0.969
+    },
+    "House Sparrow": {
+      "n": 31,
+      "acc": 0.871
+    },
+    "Mourning Dove": {
+      "n": 30,
+      "acc": 0.967
+    },
+    "Northern Cardinal": {
+      "n": 22,
+      "acc": 0.909
+    },
+    "Northern Mockingbird": {
+      "n": 27,
+      "acc": 0.852
+    },
+    "Pine Siskin": {
+      "n": 20,
+      "acc": 0.85
+    },
+    "Pine Warbler": {
+      "n": 21,
+      "acc": 0.952
+    },
+    "Purple Finch": {
+      "n": 34,
+      "acc": 0.882
+    },
+    "Red-bellied Woodpecker": {
+      "n": 21,
+      "acc": 1.0
+    },
+    "Red-winged Blackbird": {
+      "n": 24,
+      "acc": 0.75
+    },
+    "Song Sparrow": {
+      "n": 24,
+      "acc": 0.958
+    },
+    "Tufted Titmouse": {
+      "n": 30,
+      "acc": 0.9
+    },
+    "White-breasted Nuthatch": {
+      "n": 18,
+      "acc": 1.0
+    },
+    "White-throated Sparrow": {
+      "n": 28,
+      "acc": 0.964
+    },
+    "Yellow-rumped Warbler": {
+      "n": 19,
+      "acc": 0.947
+    }
+  },
+  "confusions": [
+    {
+      "true": "Downy Woodpecker",
+      "pred": "Hairy Woodpecker",
+      "n": 8
+    },
+    {
+      "true": "Common Grackle",
+      "pred": "Red-winged Blackbird",
+      "n": 3
+    },
+    {
+      "true": "Purple Finch",
+      "pred": "House Finch",
+      "n": 3
+    },
+    {
+      "true": "Red-winged Blackbird",
+      "pred": "Common Grackle",
+      "n": 3
+    },
+    {
+      "true": "Common Grackle",
+      "pred": "Brown-headed Cowbird",
+      "n": 2
+    },
+    {
+      "true": "Hairy Woodpecker",
+      "pred": "Downy Woodpecker",
+      "n": 2
+    },
+    {
+      "true": "House Sparrow",
+      "pred": "Chipping Sparrow",
+      "n": 2
+    },
+    {
+      "true": "Northern Mockingbird",
+      "pred": "Dark-eyed Junco",
+      "n": 2
+    },
+    {
+      "true": "Brown-headed Cowbird",
+      "pred": "Pine Warbler",
+      "n": 1
+    },
+    {
+      "true": "Brown-headed Nuthatch",
+      "pred": "Pine Warbler",
+      "n": 1
+    },
+    {
+      "true": "Chipping Sparrow",
+      "pred": "House Sparrow",
+      "n": 1
+    },
+    {
+      "true": "Dark-eyed Junco",
+      "pred": "Carolina Wren",
+      "n": 1
+    },
+    {
+      "true": "Downy Woodpecker",
+      "pred": "White-breasted Nuthatch",
+      "n": 1
+    },
+    {
+      "true": "Eastern Bluebird",
+      "pred": "European Starling",
+      "n": 1
+    },
+    {
+      "true": "European Starling",
+      "pred": "Brown-headed Cowbird",
+      "n": 1
+    },
+    {
+      "true": "European Starling",
+      "pred": "Pine Siskin",
+      "n": 1
+    },
+    {
+      "true": "Hairy Woodpecker",
+      "pred": "White-breasted Nuthatch",
+      "n": 1
+    },
+    {
+      "true": "House Finch",
+      "pred": "Eastern Gray Squirrel",
+      "n": 1
+    },
+    {
+      "true": "House Sparrow",
+      "pred": "White-throated Sparrow",
+      "n": 1
+    },
+    {
+      "true": "House Sparrow",
+      "pred": "Carolina Chickadee",
+      "n": 1
+    },
+    {
+      "true": "Mourning Dove",
+      "pred": "Dark-eyed Junco",
+      "n": 1
+    },
+    {
+      "true": "Northern Cardinal",
+      "pred": "House Finch",
+      "n": 1
+    },
+    {
+      "true": "Northern Cardinal",
+      "pred": "Dark-eyed Junco",
+      "n": 1
+    },
+    {
+      "true": "Northern Mockingbird",
+      "pred": "White-breasted Nuthatch",
+      "n": 1
+    },
+    {
+      "true": "Northern Mockingbird",
+      "pred": "Common Grackle",
+      "n": 1
+    },
+    {
+      "true": "Pine Siskin",
+      "pred": "Purple Finch",
+      "n": 1
+    },
+    {
+      "true": "Pine Siskin",
+      "pred": "House Finch",
+      "n": 1
+    },
+    {
+      "true": "Pine Siskin",
+      "pred": "Northern Mockingbird",
+      "n": 1
+    },
+    {
+      "true": "Pine Warbler",
+      "pred": "Northern Mockingbird",
+      "n": 1
+    },
+    {
+      "true": "Purple Finch",
+      "pred": "Pine Siskin",
+      "n": 1
+    },
+    {
+      "true": "Red-winged Blackbird",
+      "pred": "House Finch",
+      "n": 1
+    },
+    {
+      "true": "Red-winged Blackbird",
+      "pred": "Brown-headed Cowbird",
+      "n": 1
+    },
+    {
+      "true": "Red-winged Blackbird",
+      "pred": "Purple Finch",
+      "n": 1
+    },
+    {
+      "true": "Song Sparrow",
+      "pred": "House Finch",
+      "n": 1
+    },
+    {
+      "true": "Tufted Titmouse",
+      "pred": "Dark-eyed Junco",
+      "n": 1
+    },
+    {
+      "true": "Tufted Titmouse",
+      "pred": "Carolina Chickadee",
+      "n": 1
+    },
+    {
+      "true": "Tufted Titmouse",
+      "pred": "Eastern Gray Squirrel",
+      "n": 1
+    },
+    {
+      "true": "White-throated Sparrow",
+      "pred": "House Sparrow",
+      "n": 1
+    },
+    {
+      "true": "Yellow-rumped Warbler",
+      "pred": "Pine Siskin",
+      "n": 1
+    }
+  ]
+}
